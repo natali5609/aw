@@ -1,0 +1,121 @@
+index.html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Непослушный Язычок</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Comfortaa', cursive;
+            background: linear-gradient(135deg, #fff5f8 0%, #e0f2ff 100%);
+            margin: 0;
+            padding: 15px;
+            color: #444;
+        }
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            border: 2px solid #ffadd2;
+        }
+        .header h1 { color: #ff4d94; font-size: 22px; margin: 0; }
+        .header p { font-size: 14px; margin: 5px 0 0; color: #666; }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 8px solid;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .card:active { transform: scale(0.98); }
+        .card-1 { border-color: #ff99c8; } /* Стихи */
+        .card-2 { border-color: #a2d2ff; } /* Непослушный */
+        .card-3 { border-color: #bde0fe; } /* Гении */
+
+        .card-title { font-weight: bold; font-size: 18px; color: #333; margin-bottom: 8px; display: flex; align-items: center; }
+        .emoji { font-size: 24px; margin-right: 10px; }
+        
+        .price {
+            background: #ffebf2;
+            color: #ff4d94;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #388e3c;
+        }
+
+        .decor {
+            position: fixed;
+            z-index: -1;
+            opacity: 0.2;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>👅 Непослушный язычок 🌸</h1>
+        <p>Развиваем речь играя!</p>
+    </div>
+
+    <!-- Товар 1 -->
+    <div class="card card-1">
+        <div class="card-title"><span class="emoji">📖</span> Стихи «Непослушный язычок»</div>
+        <p>PDF-сборник для запуска речи через веселые рифмы.</p>
+        <div class="price">148 руб.</div>
+        <button class="buy-btn" onclick="buy(1, 148, 'Стихи')">Купить ✨</button>
+    </div>
+
+    <!-- Товар 2 -->
+    <div class="card card-2">
+        <div class="card-title"><span class="emoji">🎶</span> Программа 0-3 года (2022)</div>
+        <p>16 уроков по 2-3 мин. Логопедические песни и упражнения.</p>
+        <div class="price">299 руб.</div>
+        <button class="buy-btn" onclick="buy(2, 299, 'Программа 0-3')">Купить 🎈</button>
+    </div>
+
+    <!-- Товар 3 -->
+    <div class="card card-3">
+        <div class="card-title"><span class="emoji">🎓</span> «Маленькие гении» (2024)</div>
+        <p>31 урок по 5 мин. Изучаем алфавит в игровой форме (3-6 лет).</p>
+        <div class="price">299 руб.</div>
+        <button class="buy-btn" onclick="buy(3, 299, 'Маленькие гении')">Купить 🚀</button>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function buy(id, price, name) {
+            const data = {
+                id: id,
+                price: price,
+                item: name
+            };
+            tg.sendData(JSON.stringify(data));
+        }
+    </script>
+</body>
+</html>
